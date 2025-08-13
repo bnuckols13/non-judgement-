@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Non‑Judgment & Mindful Awareness — Group Companion</title>
+  <style>
+    /* ===== Design System: Trauma‑informed, accessible ===== */
+    :root{
+      --primary-calm:#7C9EA6; /* blue‑green */
+      --secondary-warm:#E8DCC4; /* warm sand */
+      --accent-safe:#A8C09A;   /* sage */
+      --neutral-0:#FFFFFF;
+      --neutral-1:#F5F3F0;
+      --neutral-2:#EAE6E0;
+      --neutral-3:#D4CFC7;
+      --text-1:#2F2F2F;
+      --text-2:#5F5F5F;
+      --focus: #2B7A78;
+      --success:#B5C99A;
+      --danger:#E6B89C;
+      --shadow: 0 8px 28px rgba(0,0,0,.08);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+      background: linear-gradient(135deg,var(--neutral-1),var(--secondary-warm));
+      color:var(--text-1);
+      line-height:1.6;
+    }
+    .container{max-width:980px;margin:0 auto;padding:20px}
+    header.header{
+      background:linear-gradient(135deg,#fff,#fafafa);
+      border:1px solid rgba(124,158,166,.15);
+      border-radius:20px; padding:28px; box-shadow:var(--shadow); position:relative; overflow:hidden;
+    }
+    header.header::before{content:""; position:absolute; inset:0 0 auto 0; height:4px; background:linear-gradient(90deg,var(--accent-safe),var(--primary-calm),var(--secondary-warm)); opacity:.8}
+    h1{margin:6px 0 4px; font-size:2rem; letter-spacing:-.3px; color:#2C5F6F}
+    .subtitle{color:#4A6B74; font-weight:600}
+
+    /* Phase nav */
+    .phase-nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:22px 0}
+    .chip{border:2px solid var(--primary-calm); color:var(--primary-calm); background:#fff; border-radius:999px; padding:10px 16px; cursor:pointer; font-weight:600}
+    .chip[aria-current="step"], .chip.active{background:var(--primary-calm); color:#fff}
+    .chip.completed::after{content:"✓"; margin-left:8px; color:var(--success); font-weight:800}
+
+    /* Cards */
+    .card{background:#fff;border-radius:16px; padding:22px; box-shadow:var(--shadow); border:1px solid var(--neutral-2); margin:14px 0}
+    .card h2{font-size:1.25rem; color:var(--primary-calm); margin:0 0 10px}
+    .muted{color:var(--text-2)}
+
+    /* Timer */
+    .timer{display:flex;align-items:center;gap:12px;background:var(--neutral-1); border-radius:12px; padding:12px}
+    .time{font-variant-numeric:tabular-nums; font-size:2rem; min-width:120px; text-align:center; color:var(--primary-calm)}
+    .btn{appearance:none;border:none;background:var(--primary-calm); color:#fff; padding:10px 14px; border-radius:10px; cursor:pointer; font-weight:600}
+    .btn.secondary{background:var(--neutral-3); color:#2f2f2f}
+    .btn.ghost{background:#fff; color:var(--primary-calm); border:2px solid var(--primary-calm)}
+    .btn:focus-visible{outline:3px solid var(--focus); outline-offset:2px}
+
+    /* Checklists */
+    .checklist{display:grid; gap:10px}
+    .check{display:flex; gap:12px; padding:12px; background:var(--neutral-1); border-radius:12px}
+    .check input{width:20px; height:20px; accent-color:var(--accent-safe)}
+
+    /* Grid */
+    .grid{display:grid; gap:14px}
+    .grid.cols-2{grid-template-columns:repeat(2,1fr)}
+    @media (max-width:720px){.grid.cols-2{grid-template-columns:1fr}}
+
+    /* Somatic cards */
+    .tile{border:2px solid transparent; background:linear-gradient(135deg,var(--neutral-1),#fff); border-radius:14px; padding:16px; cursor:pointer}
+    .tile:hover{border-color:var(--accent-safe)}
+    .tile.selected{background:var(--accent-safe); color:#fff}
+
+    /* Journal */
+    textarea, input[type="text"], input[type="search"]{width:100%; min-height:110px; padding:12px; border:2px solid var(--neutral-3); border-radius:12px; font:inherit; resize:vertical}
+    textarea:focus, input:focus{outline:none; border-color:var(--primary-calm); box-shadow:0 0 0 3px rgba(124,158,166,.12)}
+
+    /* Progress */
+    .progress{height:8px; background:var(--neutral-2); border-radius:6px; overflow:hidden}
+    .progress > span{display:block; height:100%; width:0; background:linear-gradient(90deg,var(--accent-safe),var(--primary-calm))}
+
+    /* Breathing circle */
+    .circle{width:140px; height:140px; border-radius:999px; margin:14px auto; background:var(--accent-safe); color:#fff; display:flex; align-items:center; justify-content:center; transition:transform 4s ease, opacity 4s ease}
+    .circle.inhale{transform:scale(1.25); opacity:1}
+    .circle.exhale{transform:scale(.9); opacity:.7}
+
+    /* Footer actions */
+    .footer-actions{display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-end}
+
+    /* A11y */
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion:reduce){
+      .circle{transition:none}
+    }
+      /* ===== Learning visuals ===== */
+    .infocards{display:grid;gap:14px;grid-template-columns:repeat(3,1fr)}
+    @media (max-width:920px){.infocards{grid-template-columns:1fr}}
+    .infocard{background:linear-gradient(135deg,var(--neutral-1),#fff);border:1px solid var(--neutral-2);border-radius:16px;padding:16px;box-shadow:var(--shadow)}
+    .infocard h4{margin:4px 0 8px;color:var(--primary-calm)}
+    .pill{display:inline-block;padding:4px 10px;border-radius:999px;border:1px solid var(--neutral-3);background:#fff;margin:4px 6px 0 0;font-size:.85rem;color:var(--text-2)}
+    .legend{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
+    .legend .key{display:flex;align-items:center;gap:8px}
+    .legend .swatch{width:14px;height:14px;border-radius:3px;border:1px solid var(--neutral-3)}
+    .viz{width:100%;height:240px;border-radius:12px;background:#fff;border:1px solid var(--neutral-2);display:flex;align-items:center;justify-content:center;margin:8px 0}
+    .caption{color:var(--text-2);font-size:.9rem;margin-top:6px}
+    .accordion{border:1px solid var(--neutral-2);border-radius:12px;overflow:hidden}
+    .accordion details{border-top:1px solid var(--neutral-2);background:#fff}
+    .accordion details:first-child{border-top:none}
+    .accordion summary{cursor:pointer;padding:12px 16px;font-weight:700;color:var(--primary-calm);list-style:none}
+    .accordion summary::-webkit-details-marker{display:none}
+    .accordion .content{padding:0 16px 14px;color:var(--text-2)}
+    .tooltip{position:relative;cursor:help}
+    .tooltip:hover::after{content:attr(data-tip);position:absolute;left:0;top:100%;transform:translateY(6px);background:#1f2937;color:#fff;padding:8px 10px;border-radius:8px;white-space:nowrap;font-size:.85rem;box-shadow:var(--shadow)}
+  </style>
+</head>
+<body>
+  <a class="sr-only" href="#main">Skip to content</a>
+  <div class="container">
+    <header class="header" role="banner">
+      <h1>Non‑Judgment & Mindful Awareness</h1>
+      <p class="subtitle">Group Session Companion • Facilitator: Brian Nuckols</p>
+    </header>
+
+    <!-- Phase Navigation -->
+    <nav class="phase-nav" aria-label="Session phases">
+      <button class="chip" data-phase="p1" aria-current="step">1· Grounding</button>
+      <button class="chip" data-phase="p2">2· Check‑In</button>
+      <button class="chip" data-phase="p3">3· Learning</button>
+      <button class="chip" data-phase="p4">4· Integration</button>
+      <button class="chip" data-phase="p5">5· Check‑Out</button>
+    </nav>
+
+    <main id="main" tabindex="-1">
+      <!-- ===== PHASE 1: GROUNDING ===== -->
+      <section id="p1" class="phase" aria-labelledby="p1h">
+        <div class="card">
+          <h2 id="p1h">Arriving in the Body</h2>
+          <p class="muted">Invite non‑judgment from the first breath. Notice, allow, return.</p>
+
+          <div class="grid cols-2">
+            <div>
+              <div class="timer" aria-live="polite">
+                <div class="time" id="p1-time">05:00</div>
+                <button class="btn" data-start="p1" data-seconds="300">Start</button>
+                <button class="btn secondary" data-reset="p1" data-seconds="300">Reset</button>
+              </div>
+              <div class="circle" id="p1-circle" aria-hidden="true">Breathe</div>
+              <div class="footer-actions">
+                <button class="btn ghost" id="p1-breathe">Start Breathing Cue</button>
+              </div>
+            </div>
+            <div>
+              <div class="checklist">
+                <label class="check"><input type="checkbox"/> Feel the contact of feet, seat, and back support.</label>
+                <label class="check"><input type="checkbox"/> Track one sensation (warmth, tight, pulsing) without changing it.</label>
+                <label class="check"><input type="checkbox"/> Name mental activity: “Planning,” “Comparing,” “Judging,” then return.</label>
+                <label class="check"><input type="checkbox"/> Orient gently: let the eyes scan the room left–right.</label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== PHASE 2: CHECK‑IN ===== -->
+      <section id="p2" class="phase" hidden aria-labelledby="p2h">
+        <div class="card">
+          <h2 id="p2h">Comprehensive Check‑In</h2>
+          <p class="muted">Four sections with prompts. Choose what fits. Popcorn style.</p>
+
+          <!-- 4 Sections with selectable prompts -->
+          <div class="grid cols-2">
+            <!-- Section 1 -->
+            <div class="card">
+              <h3>1) Current State & Inner Experience</h3>
+              <div class="grid">
+                <button class="tile" data-prompt>“Describe your internal weather without ‘good/bad.’”</button>
+                <button class="tile" data-prompt>“What is your posture/breath saying right now?”</button>
+                <button class="tile" data-prompt>“Name one neutral sensation that’s present.”</button>
+                <button class="tile" data-prompt>“If your mind was a room, what does it look like?”</button>
+                <button class="tile" data-prompt>“What are you allowing to be here, as is?”</button>
+              </div>
+            </div>
+            <!-- Section 2 -->
+            <div class="card">
+              <h3>2) Judgment in Daily Life</h3>
+              <div class="grid">
+                <button class="tile" data-prompt>“Share a recent judgment around food or body.”</button>
+                <button class="tile" data-prompt>“Recall judging someone else—what followed?”</button>
+                <button class="tile" data-prompt>“How does judgment feel in your body?”</button>
+                <button class="tile" data-prompt>“When you caught a judgment midstream, then what?”</button>
+                <button class="tile" data-prompt>“What reliably triggers strong self‑judgments?”</button>
+              </div>
+            </div>
+            <!-- Section 3 -->
+            <div class="card">
+              <h3>3) When Non‑Judgment Worked</h3>
+              <div class="grid">
+                <button class="tile" data-prompt>“A time you accepted a hard feeling without labels.”</button>
+                <button class="tile" data-prompt>“Present, non‑judgmental moment with a meal/snack.”</button>
+                <button class="tile" data-prompt>“Witnessed someone without making a snap judgment.”</button>
+                <button class="tile" data-prompt>“What made acceptance easier there?”</button>
+                <button class="tile" data-prompt>“Body difference when accepting vs judging?”</button>
+              </div>
+            </div>
+            <!-- Section 4 -->
+            <div class="card">
+              <h3>4) Aspirations & Skill‑Building</h3>
+              <div class="grid">
+                <button class="tile" data-prompt>“One area where you’d turn judgment down.”</button>
+                <button class="tile" data-prompt>“If curiosity replaced judgment, recovery would feel…”</button>
+                <button class="tile" data-prompt>“One small ‘non‑judgment rep’ to try this week.”</button>
+                <button class="tile" data-prompt>“A judgment you’re willing to soften today.”</button>
+                <button class="tile" data-prompt>“How do you remember thoughts aren’t facts?”</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Journal -->
+          <div class="card">
+            <h3>Journal Your Check‑In</h3>
+            <p class="muted">Selected prompts will appear below as headers to guide writing.</p>
+            <div id="p2-selected" class="muted" style="margin:.5rem 0"></div>
+            <textarea id="p2-journal" placeholder="Share what feels most present, in your own words…"></textarea>
+            <div class="footer-actions">
+              <button class="btn" id="p2-save">Save Check‑In</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== PHASE 3: LEARNING ===== -->
+      <section id="p3" class="phase" hidden aria-labelledby="p3h">
+        <div class="card">
+          <h2 id="p3h">Psychoeducation: What Non‑Judgment Does</h2>
+          <p class="muted">Explore visually how judgment interacts with the nervous system and how mindful awareness changes the loop.</p>
+          
+          <!-- Window of Tolerance Visualization -->
+          <div class="infocard">
+            <h4>Window of Tolerance</h4>
+            <div class="legend">
+              <span class="key"><span class="swatch" style="background:#FDE68A"></span>Hyper‑arousal</span>
+              <span class="key"><span class="swatch" style="background:#C7F9CC"></span>Window (regulated)</span>
+              <span class="key"><span class="swatch" style="background:#BFDBFE"></span>Hypo‑arousal</span>
+            </div>
+            <svg class="viz" viewBox="0 0 600 240" role="img" aria-label="Window of tolerance bands with marker">
+              <defs>
+                <linearGradient id="gradReg" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#A8C09A"/>
+                  <stop offset="100%" stop-color="#7C9EA6"/>
+                </linearGradient>
+              </defs>
+              <!-- Bands -->
+              <rect x="50" y="10" width="500" height="70" fill="#FDE68A" opacity=".7" rx="8"/>
+              <rect x="50" y="90" width="500" height="60" fill="url(#gradReg)" opacity=".35" rx="8"/>
+              <rect x="50" y="150" width="500" height="70" fill="#BFDBFE" opacity=".7" rx="8"/>
+              <!-- Axis labels -->
+              <text x="8" y="30" font-size="12" fill="#374151">Hyper</text>
+              <text x="8" y="122" font-size="12" fill="#374151">Window</text>
+              <text x="8" y="205" font-size="12" fill="#374151">Hypo</text>
+              <!-- Marker that animates into the window -->
+              <circle id="tolDot" cx="80" cy="35" r="8" fill="#2C5F6F">
+                <title>Immediate judgment spikes arousal</title>
+              </circle>
+              <path id="tolPath" d="M80,35 C180,35 220,110 290,120 C360,130 420,120 520,120" stroke="#2C5F6F" fill="none" stroke-width="3" stroke-dasharray="6 6"/>
+              <text x="300" y="20" font-size="12" fill="#2C5F6F">Noticing → Naming → Allowing → Returning</text>
+            </svg>
+            <p class="caption">Judgment tends to push us above/below the window; non‑judgment helps return to regulation.</p>
+          </div>
+
+          <!-- Three Systems Card -->
+          <div class="infocards">
+            <div class="infocard">
+              <h4>Threat System</h4>
+              <p class="muted">Judgment triggers threat: amygdala, cortisol, fight/flight/freeze.</p>
+              <span class="pill">catastrophizing</span>
+              <span class="pill">black‑and‑white</span>
+              <span class="pill">body‑checking</span>
+            </div>
+            <div class="infocard">
+              <h4>Drive/Doing System</h4>
+              <p class="muted">Performance, goals, control. Useful, but rigid perfectionism sustains ED cycles.</p>
+              <span class="pill">rules</span>
+              <span class="pill">shoulds</span>
+              <span class="pill">numbers</span>
+            </div>
+            <div class="infocard">
+              <h4>Soothing/Care System</h4>
+              <p class="muted">Curiosity & compassion down‑regulate threat; enable flexible choice.</p>
+              <span class="pill">curiosity</span>
+              <span class="pill">self‑kindness</span>
+              <span class="pill">safety cues</span>
+            </div>
+          </div>
+
+          <!-- Judgment Loop & Interrupts -->
+          <div class="card" style="margin-top:14px">
+            <h2>Judgment Loop → Mindful Interrupts</h2>
+            <div class="grid cols-2">
+              <div>
+                <svg class="viz" viewBox="0 0 600 240" role="img" aria-label="Judgment loop diagram">
+                  <g font-size="12" fill="#374151">
+                    <rect x="40" y="30" width="140" height="50" rx="10" fill="#FFE4E6" stroke="#FCA5A5"/>
+                    <text x="60" y="60">Trigger (meal/body)</text>
+                    <rect x="230" y="30" width="140" height="50" rx="10" fill="#FEF3C7" stroke="#FCD34D"/>
+                    <text x="250" y="60">Judgment Thought</text>
+                    <rect x="420" y="30" width="140" height="50" rx="10" fill="#E0E7FF" stroke="#93C5FD"/>
+                    <text x="450" y="60">Shame/React</text>
+                    <path d="M180,55 L230,55" stroke="#6B7280" marker-end="url(#arrow)"/>
+                    <path d="M370,55 L420,55" stroke="#6B7280" marker-end="url(#arrow)"/>
+                    <path d="M490,80 C490,150 120,150 120,80" stroke="#6B7280" fill="none" marker-end="url(#arrow)"/>
+                  </g>
+                  <defs>
+                    <marker id="arrow" markerWidth="10" markerHeight="10" refX="10" refY="3" orient="auto" markerUnits="strokeWidth">
+                      <path d="M0,0 L10,3 L0,6 Z" fill="#6B7280"/>
+                    </marker>
+                  </defs>
+                </svg>
+                <p class="caption">Without awareness, the loop repeats. The longer it runs, the narrower the tolerance window feels.</p>
+              </div>
+              <div>
+                <div class="accordion">
+                  <details open>
+                    <summary>Interrupt 1 — Thought Labeling <span class="tooltip" data-tip="Cognitive defusion">ⓘ</span></summary>
+                    <div class="content">Add: “I’m having the thought that…” → drops fusion, reduces reactivity.</div>
+                  </details>
+                  <details>
+                    <summary>Interrupt 2 — Neutral Description</summary>
+                    <div class="content">Shift from moral labels to facts: “I ate past fullness” → plan next helpful step.</div>
+                  </details>
+                  <details>
+                    <summary>Interrupt 3 — Safety Cueing</summary>
+                    <div class="content">Ventral vagal signals: soften eyes, orient, longer exhale; ask “What’s safe enough right now?”</div>
+                  </details>
+                  <details>
+                    <summary>Interrupt 4 — Compassion Statement</summary>
+                    <div class="content">“This is hard, and I can meet it with curiosity.” Engages care system; widens window.</div>
+                  </details>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tools: Thought Labeling & Neutral Description (enhanced remains) -->
+        <div class="card">
+          <h2>Practice Tools</h2>
+          <div class="grid cols-2">
+            <div>
+              <h3>Thought Labeling</h3>
+              <p class="muted">Create gentle distance from a harsh thought.</p>
+              <input type="text" id="thought" placeholder="Type a judgmental thought (e.g., ‘I failed lunch.’)"/>
+              <div class="footer-actions">
+                <button class="btn" id="labelThought">Label It</button>
+              </div>
+              <p id="labeled" class="muted"></p>
+            </div>
+            <div>
+              <h3>Neutral Description Builder</h3>
+              <p class="muted">Translate self‑criticism into objective observation.</p>
+              <input type="text" id="neutralThing" placeholder="What happened? (e.g., ‘I ate past fullness.’)"/>
+              <div class="footer-actions">
+                <button class="btn" id="neutralize">Build Neutral Statement</button>
+              </div>
+              <p id="neutralOut" class="muted"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== PHASE 4: INTEGRATION (Popcorn Inquiry) ===== -->
+      <section id="p4" class="phase" hidden aria-labelledby="p4h">
+        <div class="card">
+          <h2 id="p4h">Apply & Integrate</h2>
+          <p class="muted">Share a real moment; the group explores it with curiosity.</p>
+          <div class="grid cols-2">
+            <div>
+              <h3>Choose a Theme</h3>
+              <div class="grid">
+                <button class="tile" data-theme>After‑meal self‑talk</button>
+                <button class="tile" data-theme>Mirror/body checking</button>
+                <button class="tile" data-theme>Social comparison</button>
+                <button class="tile" data-theme>Perfectionism episode</button>
+                <button class="tile" data-theme>Urge to restrict/binge</button>
+              </div>
+            </div>
+            <div>
+              <h3>Inquiry Prompts</h3>
+              <ul id="p4-prompts" class="muted">
+                <li>What happened and where did judgment appear?</li>
+                <li>What did your body feel (3 words)?</li>
+                <li>How would the neutral description sound?</li>
+                <li>What tiny experiment could you try next time?</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Notes & Plans</h3>
+            <textarea id="p4-notes" placeholder="Capture insights, reframes, and your next micro‑step…"></textarea>
+            <div class="footer-actions">
+              <button class="btn" id="p4-save">Save Integration Notes</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== PHASE 5: CHECK‑OUT ===== -->
+      <section id="p5" class="phase" hidden aria-labelledby="p5h">
+        <div class="card">
+          <h2 id="p5h">Integration & Commitments</h2>
+          <div class="grid cols-2">
+            <div>
+              <h3>Part 1: What shifted?</h3>
+              <textarea id="out-shift" placeholder="Body difference now vs. start? What settled?"></textarea>
+            </div>
+            <div>
+              <h3>Part 2: One small practice</h3>
+              <textarea id="out-practice" placeholder="One non‑judgment rep you’ll try in the next 48 hours…"></textarea>
+            </div>
+          </div>
+          <div class="grid cols-2">
+            <div>
+              <h3>Part 3: Soften a judgment</h3>
+              <textarea id="out-soften" placeholder="A judgment you’ll meet with curiosity this week…"></textarea>
+            </div>
+            <div>
+              <h3>Part 4: Resource anchor</h3>
+              <textarea id="out-anchor" placeholder="A sensation/movement/position that helps you feel regulated…"></textarea>
+            </div>
+          </div>
+          <div class="footer-actions">
+            <button class="btn" id="saveAll">Complete Session & Save</button>
+            <button class="btn ghost" id="download">Download Notes (.json)</button>
+            <button class="btn secondary" id="clearLocal">Clear Local Data</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Floating support button -->
+  <button id="support" title="Support" aria-label="Support" style="position:fixed;right:22px;bottom:22px;width:56px;height:56px;border-radius:999px;background:var(--accent-safe);color:#fff;border:none;box-shadow:var(--shadow);font-size:1.4rem;cursor:pointer">💚</button>
+
+  <script>
+    // ===== Phase Navigation =====
+    const phases = Array.from(document.querySelectorAll('.phase'));
+    const chips = Array.from(document.querySelectorAll('.chip'));
+    function showPhase(id){
+      phases.forEach(p=>p.hidden = (p.id!==id));
+      chips.forEach((c,i)=>{
+        const isCurrent = c.dataset.phase===id;
+        c.setAttribute('aria-current', isCurrent? 'step': 'false');
+        if(isCurrent){
+          // mark previous as completed
+          chips.forEach((cc,idx)=>{ if(idx < i) cc.classList.add('completed'); });
+        }
+      });
+      // focus the heading of the active section
+      const h = document.querySelector('#'+id+' h2'); if(h) h.focus && h.focus();
+    }
+    chips.forEach(c=>c.addEventListener('click',()=>showPhase(c.dataset.phase)));
+
+    // ===== Timer =====
+    const timers = {}; const intervals = {};
+    function fmt(s){const m=Math.floor(s/60).toString().padStart(2,'0'); const r=(s%60).toString().padStart(2,'0'); return `${m}:${r}`}
+    function startTimer(key,secs){ clearInterval(intervals[key]); timers[key]=secs; const el=document.getElementById(`${key}-time`); el.textContent=fmt(secs); intervals[key]=setInterval(()=>{ timers[key]--; el.textContent=fmt(Math.max(0,timers[key])); if(timers[key]<=0){ clearInterval(intervals[key]); el.textContent='Complete!'; try{ new AudioContext(); }catch{} } },1000); }
+    function resetTimer(key,secs){ clearInterval(intervals[key]); const el=document.getElementById(`${key}-time`); el.textContent=fmt(secs); }
+    document.querySelector('[data-start="p1"]').addEventListener('click',e=>startTimer('p1',+e.target.dataset.seconds));
+    document.querySelector('[data-reset="p1"]').addEventListener('click',e=>resetTimer('p1',+e.target.dataset.seconds));
+
+    // ===== Breathing Cue =====
+    const circle = document.getElementById('p1-circle');
+    let breathInt; document.getElementById('p1-breathe').addEventListener('click',()=>{
+      clearInterval(breathInt); let inhale=true; circle.textContent='Inhale'; circle.classList.add('inhale'); circle.classList.remove('exhale');
+      breathInt=setInterval(()=>{ if(inhale){ circle.textContent='Exhale'; circle.classList.remove('inhale'); circle.classList.add('exhale'); } else { circle.textContent='Inhale'; circle.classList.add('inhale'); circle.classList.remove('exhale'); } inhale=!inhale; },4000);
+      setTimeout(()=>{ clearInterval(breathInt); circle.textContent='Complete'; circle.classList.remove('inhale','exhale'); },120000);
+    });
+
+    // ===== Phase 2: Select prompts & journal save =====
+    const selectedWrap = document.getElementById('p2-selected');
+    const chosen = new Set();
+    document.querySelectorAll('#p2 [data-prompt]').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        btn.classList.toggle('selected');
+        const t = btn.textContent.trim();
+        if(btn.classList.contains('selected')) chosen.add(t); else chosen.delete(t);
+        selectedWrap.textContent = Array.from(chosen).join(' • ');
+      });
+    });
+    document.getElementById('p2-save').addEventListener('click',()=>{
+      const text = document.getElementById('p2-journal').value.trim();
+      const key = 'checkin_'+ new Date().toISOString();
+      const payload = { prompts:[...chosen], text };
+      localStorage.setItem(key, JSON.stringify(payload));
+      alert('Check‑in saved.');
+    });
+
+    // ===== Phase 3: Learning animations & tools =====
+    document.getElementById('p3-animate').addEventListener('click',()=>{
+      const bar = document.getElementById('p3-progress');
+      const stages=[25,50,75,100]; let i=0; const id=setInterval(()=>{ bar.style.width=stages[i]+ '%'; i++; if(i===stages.length){ clearInterval(id); setTimeout(()=>bar.style.width='0%', 1000); } },900);
+    });
+    document.getElementById('labelThought').addEventListener('click',()=>{
+      const v=document.getElementById('thought').value.trim();
+      if(!v) return; document.getElementById('labeled').textContent = `I am having the thought that “${v}”.`;
+    });
+    document.getElementById('neutralize').addEventListener('click',()=>{
+      const v=document.getElementById('neutralThing').value.trim();
+      if(!v) return; document.getElementById('neutralOut').textContent = `Neutral description: ${v}. Possible next step: notice, allow, return.`;
+    });
+
+    // ===== Phase 4: Themes & integration save =====
+    const p4Prompts = {
+      'After‑meal self‑talk':["What was the first thought?","How would you label it (thought, image, urge)?","Neutral reframe?","One tiny experiment next time?"],
+      'Mirror/body checking':["What triggered checking?","What sensation followed?","If you paused 10 seconds, what changes?","One micro‑boundary to try?"],
+      'Social comparison':["Who/what were you comparing?","What story did comparison tell?","A more neutral fact list?","One thing you value beyond appearance?"],
+      'Perfectionism episode':["What was the unrealistic rule?","What would 80% look like?","Name an exception to the rule","A compassionate statement?"],
+      'Urge to restrict/binge':["What need was the urge trying to meet?","What safe alternative meets it?","What body cue preceded the urge?","Tiniest next right step?"],
+    };
+    const ul = document.getElementById('p4-prompts');
+    document.querySelectorAll('#p4 [data-theme]').forEach(t=>t.addEventListener('click',()=>{
+      document.querySelectorAll('#p4 [data-theme]').forEach(x=>x.classList.remove('selected'));
+      t.classList.add('selected');
+      const arr = p4Prompts[t.textContent.trim()] || [];
+      ul.innerHTML = arr.map(s=>`<li>${s}</li>`).join('');
+    }));
+    document.getElementById('p4-save').addEventListener('click',()=>{
+      const text = document.getElementById('p4-notes').value.trim();
+      localStorage.setItem('integration_'+ new Date().toISOString(), text);
+      alert('Integration notes saved.');
+    });
+
+    // ===== Phase 5: Save/Download/Clear =====
+    document.getElementById('saveAll').addEventListener('click',()=>{
+      const data={
+        date:new Date().toISOString(),
+        shift:document.getElementById('out-shift').value.trim(),
+        practice:document.getElementById('out-practice').value.trim(),
+        soften:document.getElementById('out-soften').value.trim(),
+        anchor:document.getElementById('out-anchor').value.trim()
+      };
+      localStorage.setItem('checkout_'+data.date, JSON.stringify(data));
+      alert('Session saved locally. You can also download a copy.');
+    });
+
+    document.getElementById('download').addEventListener('click',()=>{
+      const items=[]; for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(/^(checkin|integration|checkout)_/.test(k)){ items.push({key:k, value:localStorage.getItem(k)}); } }
+      const blob = new Blob([JSON.stringify(items,null,2)], {type:'application/json'});
+      const a = document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='nonjudgment-session-'+new Date().toISOString().slice(0,10)+'.json'; a.click(); URL.revokeObjectURL(a.href);
+    });
+
+    document.getElementById('clearLocal').addEventListener('click',()=>{
+      if(confirm('This clears saved notes for this app from your browser. Continue?')){
+        const rm=[]; for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(/^(checkin|integration|checkout)_/.test(k)) rm.push(k); }
+        rm.forEach(k=>localStorage.removeItem(k)); alert('Cleared.');
+      }
+    });
+
+    // ===== Support button =====
+    document.getElementById('support').addEventListener('click',()=>{
+      alert('If you need immediate support, contact your therapist, local crisis line, 988 (US), or emergency services. You deserve care.');
+    });
+    // Animate Window of Tolerance dot along the dashed path when Phase 3 is shown
+    const p3Chip = document.querySelector('.chip[data-phase="p3"]');
+    p3Chip.addEventListener('click',()=>{
+      const dot = document.getElementById('tolDot');
+      const path = document.getElementById('tolPath');
+      if(!dot || !path) return;
+      // basic along‑path animation
+      let t=0; const total=120; clearInterval(window._tol);
+      window._tol = setInterval(()=>{
+        t++; const len = path.getTotalLength();
+        const pt = path.getPointAtLength((t/total)*len);
+        dot.setAttribute('cx', pt.x); dot.setAttribute('cy', pt.y);
+        if(t>=total) clearInterval(window._tol);
+      }, 16);
+    });
+
+  </script>
+</body>
+</html>
